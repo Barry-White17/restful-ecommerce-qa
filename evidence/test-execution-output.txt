@@ -1,0 +1,30 @@
+
+> restful-ecommerce-qa@1.0.0 test
+> playwright test
+
+
+Running 16 tests using 1 worker
+
+  ✓   1 tests/api.spec.ts:5:3 › RESTful E-Commerce API › TC-HEALTH-01: API health check (72ms)
+  ✓   2 tests/api.spec.ts:17:3 › RESTful E-Commerce API › TC-AUTH-01: Authenticate with valid credentials (64ms)
+  ✓   3 tests/api.spec.ts:34:1 › RESTful E-Commerce API › TC-ORD-01: Create a valid order (57ms)
+  ✓   4 tests/api.spec.ts:57:1 › RESTful E-Commerce API › TC-ORD-02: Reject an invalid order payload (24ms)
+  ✓   5 tests/api.spec.ts:65:1 › RESTful E-Commerce API › TC-ORD-03: Retrieve all orders (33ms)
+  ✓   6 tests/api.spec.ts:74:1 › RESTful E-Commerce API › TC-ORD-04: Retrieve an order by user ID (25ms)
+  ✓   7 tests/api.spec.ts:85:1 › RESTful E-Commerce API › TC-ORD-06: Update an order with valid JWT (45ms)
+  ✓   8 tests/api.spec.ts:114:1 › RESTful E-Commerce API › TC-ORD-07: Reject order update without JWT (21ms)
+  ✓   9 tests/api.spec.ts:122:1 › RESTful E-Commerce API › TC-ORD-08: Partially update an order (28ms)
+  ✓  10 tests/api.spec.ts:150:1 › RESTful E-Commerce API › TC-ORD-09: Reject empty partial update (25ms)
+  ✓  11 tests/api.spec.ts:168:1 › RESTful E-Commerce API › TC-ORD-10: Delete an existing order (28ms)
+  ✓  12 tests/api.spec.ts:202:1 › RESTful E-Commerce API › TC-ORD-11: Delete all orders (25ms)
+  ✓  13 tests/api.spec.ts:219:1 › RESTful E-Commerce API › TC-UPLOAD-01: Upload supported image with JWT (45ms)
+  ✓  14 tests/api.spec.ts:250:1 › RESTful E-Commerce API › TC-UPLOAD-02: Reject unsupported file format (46ms)
+  ✓  15 tests/api.spec.ts:274:1 › RESTful E-Commerce API › TC-UPLOAD-04: Reject upload without authentication (27ms)
+  ✓  16 tests/api.spec.ts:288:1 › RESTful E-Commerce API › TC-UPLOAD-03: Reject image exceeding 5MB (95ms)
+
+  16 passed (2.2s)
+
+To open last HTML report run:
+[36m[39m
+[36m  npx playwright show-report[39m
+[36m[39m

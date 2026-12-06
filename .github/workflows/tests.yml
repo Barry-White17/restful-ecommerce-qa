@@ -1,0 +1,63 @@
+
+name: API QA Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout QA framework
+        uses: actions/checkout@v4
+
+      - name: Checkout API application
+        uses: actions/checkout@v4
+        with:
+          repository: mfaisalkhatri/restful-ecommerce
+          path: api
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install API dependencies
+        working-directory: api
+        run: npm install
+
+      - name: Start API
+        working-directory: api
+        run: |
+          printf "AUTH_USERNAME=%s\nAUTH_PASSWORD=%s\nSECRET_KEY=Secret999$\n" \
+            "${{ secrets.AUTH_USERNAME }}" \
+            "${{ secrets.AUTH_PASSWORD }}" > .env
+          npm start > api.log 2>&1 &
+          for i in {1..30}; do
+            curl -fsS http://localhost:3004/health && exit 0
+            sleep 2
+          done
+          cat api.log
+          exit 1
+
+      - name: Install QA dependencies
+        run: npm ci
+
+      - name: Install Playwright browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Run API tests
+        run: npm test
+        env:
+          AUTH_USERNAME: ${{ secrets.AUTH_USERNAME }}
+          AUTH_PASSWORD: ${{ secrets.AUTH_PASSWORD }}
+
+      - name: Upload test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
